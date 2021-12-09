@@ -1,5 +1,14 @@
 # Fun with Indices
 
+This document makes the assumption that you have a 
+drupal 8/9 site with the following modules installed and have privileges
+to make changes to the configurations: devel, search_api, search_api_solr, 
+search_api_page, search_api_pantheon,
+search_api_solr_admin, search_api_solr_devel, search_api_pantheon_admin,
+search_api_spellcheck, and search_api_autocomplete, facets, search_api_attachments,
+views and views_ui.
+
+
 ### REQUIREMENTS
 
 * A local development environment as described by the 
@@ -38,45 +47,37 @@
 
     ![Add Index](images/screen_shot_search_add_index.png "Add Index")
 
-2.  Call this "Simple Content Index". Check the datasource "Content", 
+1.  Call this "Simple Content Index". Check the datasource "Content", 
     and ensure it's enabled and using the
     "Pantheon search" server. Click "Save and 
 	add fields" at the bottom of the page.
 
     ![Simple Content Index](images/screen_shot_content_index.png)
 
-3.  On the "Fields" admin page, click "add fields".
+1.  On the "Fields" admin page, click "add fields".
 
     ![Simple Content Index](images/screen_shot_add_fields.png)
 
-4.  Add a "rendered content" field, configuring the field to
+1.  Add a "rendered content" field, configuring the field to
     render content using the "search index" display.
 
     ![Add Rendered HTML Field](images/screen_shot_rendered_html_field.png)
 
-5.  Add a "URL" field, configuring the field use an absolute URL.
+1.  Add a "URL" field, configuring the field use an absolute URL.
 
     ![Add a URL field generating an absolute URL](images/screen_shot_absolute_url.png)
 
-7.  Add the "body" field. It will duplicate data we're already indexing, 
-    but there's a reson we're adding it.
-
-8.  When you return to the fields admin page, you will have to refresh 
+1.  When you return to the fields admin page, you will have to refresh 
     to see your added fields and you will be notified that you have 
 	unsaved changes. Save your changes.
 
     ![Add a URL field generating an absolute URL](images/screen_shot_unsaved_changes.png)
 
-9.  Change the field type of "body" from "fulltext" to "spellcheck". 
-    This will aggregate every indexed 
-    word so we can suggest alternate spellings 
-	when the results are returned.
-
-11. Create asn excerpt. Under the "processors" tab choose "Highlight" then configure it 
+1.  Create an excerpt. Under the "processors" tab choose "Highlight" then configure it 
     at the bottom of the page to "always" returning highted fields. Check the "create Excerpt" 
     and exlude any field that is not "rendered item".
 
-12. Save your changes to the index and reindex the content from the "view" page.
+1.  Save your changes to the index and reindex the content from the "view" page.
 
 
 ## ReIndexing content
@@ -156,5 +157,63 @@ Create a new view for your search index with a "page" display, making sure of th
 5. Be careful with languages. Languages and search don't always work like you think they do. If 
    you're not getting any search results, try adding your site default language to the search URL.
    
-TBD: Spellcheck, edisMax, and More Like This
 
+# Spellcheck/"Did You Mean…" functionality
+
+1. Navigate back to your
+   [Simple Content Index](http://localhost:8080/en/admin/config/search/search-api/index/simple_content_index/edit)
+
+1. Edit your fields and add an "aggregated field":
+
+   *  Aggregation type: concatination
+
+   *  Contained Fields: Content => body (and any other field from which you want to draw suggestions)
+
+1. Once the field is added to the list, change the field type to "spellcheck".
+
+1. Once that field is set up, add a similar field for suggestions but change the field type to
+   "Suggester"
+
+1. Anytime you change the fields config, you will need to re-index.
+
+1. Edit your view and add a header or foorter containing the "Search API Spellcheck" 
+   and/or "Search API Suggestions".
+   
+
+# "More Like This" functionality
+
+"More like this" is a block that locates similarly keyed items from a source item ID. 
+To add "More Like this" create a view from the index in question and instead of 
+displaying the results in a page, just display the results in a block. Under "Contextual Filters"
+add the "more like this" context ual filter that creates the default argument 
+with the "content id from URL". You can now place this block on a page and it
+will show related items where placed.
+
+
+# Alternate Query Types
+
+Editing your view and choosing your "Search Fulltext" filter, there's a select list
+labled "Parse Mode". Changing this parse mode will allow you to query the index in 
+non-traditional ways.
+
+The Extended DisMax query parser is designed to process simple phrases (without complex syntax) 
+entered by users and to search for individual terms across 
+several fields using different weighting (boosts) 
+based on the significance of each field. Additional 
+options enable users to influence the score based 
+on rules specific to each use case (independent of user input) -- In other words
+making the query more like google with the ability to include and exlude
+items using a simple pharase syntax, e.g. "this NOT that BUT ALSO the other" would
+return THIS and THE OTHER as long as THAT is not included in the results.
+
+You can use EDisMax in conjunction with "fuzziness" and "Sloppiness" to get queries
+that further process natural languages and mispellings more efficiently. Tweak the settings
+and indicies using trial and error to find the best combination of features for your
+site's content and user base.
+
+
+# Searching Attached Files
+
+You can use the SEARCH_API_ATTACHMENTS module to search inside files like PDF's, MS Word and
+text files. Add it to the composer file and the Tikka library to search the files is already
+installed on the server.

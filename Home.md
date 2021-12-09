@@ -4,39 +4,15 @@
 
 ![Search API at Pantheon](images/diagram.svg)
 
-![Solr at pantheon diagram](docs/diagram.svg "Solr at pantheon")
-<details>
-  <summary>Solr at Pantheon</summary>
-
-```mermaid
-graph TD
-  A[Solr Server] -->
-  B[Index] --> C{search_api_pantheon}
-  C -->|views| D[Search Form]
-  C -->|views| E[Search Page]
-  C -->|views| F[Robots]
-  H --> | Create Schema | G[search_api_pantheon_admin] --> |Post Schema| A
-  H[search_api_solr] --> C --> |indexed fields| B
-  I[Search_api] --> H
-  J[Drupal Entities] --> I
-  A --> |Status / Health| G
-```
-</details>
-
-
 ## Requirements
 
 This module is for you if you meet the following requirements:
 
-* Using Drupal 9.2+
+* Using Drupal 8.8+
 
 * Hosting the Drupal site on Pantheon's platform
 
-* Your site uses `composer` to install modules and upgrade Drupal core using one of the following integrations:
-
-  * Pantheon's integrated composer (`build step: true` in your pantheon.yml)
-
-  * A Continuous Integration service like Circle CI or Travis
+* Your site uses `composer` to install modules.
 
 * Have Dashboard access to the platform (necessary to deploy code changes)
 
@@ -91,11 +67,15 @@ To configure the connection with Pantheon, do the following steps on your Dev en
   * Under "Settings" in your Pantheon site dashboard, enable Solr as an add on.
     This feature is available for sandbox sites as well as paid plans at the
     Professional level and above.
+	
+	OR
+	
+  * `terminus solr:enable {SITE_NAME|SITE_ID}`
 
-* **Enable Solr 8 in your pantheon.yml file**
+*   **Enable Solr 8 in your pantheon.yml file**
 
-  * Add the bolded portion to your pantheon.yml file (** SYNTAX NOT FINAL; Use pantheon internal YGG
-    instructions until yml support is final and available in prod **):
+    Add the bolded portion to your pantheon.yml file:
+
 
     ```yaml
     php_version: 7.4
