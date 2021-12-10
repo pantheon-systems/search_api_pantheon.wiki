@@ -1,7 +1,3 @@
----
-title: FUN WITH INDICES
----
-
 ### REQUIREMENTS
 
 * a drupal 8/9 site hosted at Pantheon
