@@ -8,29 +8,17 @@
 * The following modules installed and you have privileges to make changes to their configurations:
 
   * devel 
-
   * facets
-
   * search_api
-
   * search_api_solr
-
   * search_api_page
-
   * views and views_ui
-
   * search_api_pantheon
-
   * search_api_solr_admin
-
   * search_api_solr_devel
-
   * search_api_pantheon_admin
-
   * search_api_spellcheck
-
   * search_api_autocomplete
-
   * search_api_attachments
 
 
