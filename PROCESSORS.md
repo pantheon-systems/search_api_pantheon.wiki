@@ -1,3 +1,6 @@
+[Home](./HOME) | [Best Practices](./BEST-PRACTICES) | [Fun With Indices](./FUN-WITH-INDICES) | [Installation](./INSTALLATION) | [Jargon](./JARGON) | [Local Development](./LOCAL-DEVELOPMENT) | [Processors](./PROCESSORS) | [Troubleshooting Indices](./TROUBLESHOOTING-INDICES)
+
+
 # Processors
 
 Processors are used by Drupal to alter the index and to deal with Drupal's data ideosyncracies. As

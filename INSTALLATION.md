@@ -1,3 +1,6 @@
+[Home](./HOME) | [Best Practices](./BEST-PRACTICES) | [Fun With Indices](./FUN-WITH-INDICES) | [Installation](./INSTALLATION) | [Jargon](./JARGON) | [Local Development](./LOCAL-DEVELOPMENT) | [Processors](./PROCESSORS) | [Troubleshooting Indices](./TROUBLESHOOTING-INDICES)
+
+
 ## Composer
 
 Composer is the way you should be managing your drupal module requirements. This module will install its dependencies when you use composer to install.
@@ -123,6 +126,7 @@ To configure the connection with Pantheon, do the following steps on your Dev en
 
   * Once your search is returning results, you can now sort by the "relevance" field and solr will give the documents
     a relevance rating. Higher rating means Solr thinks the item is "more relevant" to your search term.
+
 
 * **Export your changes**
 

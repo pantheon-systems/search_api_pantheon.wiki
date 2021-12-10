@@ -1,4 +1,4 @@
-# SOLR JARGON:
+[Home](./HOME) | [Best Practices](./BEST-PRACTICES) | [Fun With Indices](./FUN-WITH-INDICES) | [Installation](./INSTALLATION) | [Jargon](./JARGON) | [Local Development](./LOCAL-DEVELOPMENT) | [Processors](./PROCESSORS) | [Troubleshooting Indices](./TROUBLESHOOTING-INDICES)
 
 Much of the jargon used in the Solr paradigm is used elsewhere in both drupal and other technologies. Please familiarize yourself
 with the concept usage in a Solr context:

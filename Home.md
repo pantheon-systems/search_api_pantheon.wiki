@@ -1,3 +1,5 @@
+[Home](./HOME) | [Best Practices](./BEST-PRACTICES) | [Fun With Indices](./FUN-WITH-INDICES) | [Installation](./INSTALLATION) | [Jargon](./JARGON) | [Local Development](./LOCAL-DEVELOPMENT) | [Processors](./PROCESSORS) | [Troubleshooting Indices](./TROUBLESHOOTING-INDICES)
+
 # Search API Pantheon version 8.0 (for solr 8 & Drupal 8 9)
 
 [![Search API Pantheon](https://github.com/pantheon-systems/search_api_pantheon/actions/workflows/ci.yml/badge.svg?branch=8.x)](https://github.com/pantheon-systems/search_api_pantheon/actions/workflows/ci.yml)
@@ -67,9 +69,9 @@ To configure the connection with Pantheon, do the following steps on your Dev en
   * Under "Settings" in your Pantheon site dashboard, enable Solr as an add on.
     This feature is available for sandbox sites as well as paid plans at the
     Professional level and above.
-	
+
 	OR
-	
+
   * `terminus solr:enable {SITE_NAME|SITE_ID}`
 
 *   **Enable Solr 8 in your pantheon.yml file**
