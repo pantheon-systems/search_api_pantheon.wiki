@@ -5,7 +5,7 @@
 * a drupal 8/9 site hosted at Pantheon
 
 * A local development environment as described by the
-  [LOCAL DEVELOPMENT ENVIRONMENT](LOCAL-DEVELOPMENT.md) docs page.
+  [LOCAL DEVELOPMENT ENVIRONMENT](LOCAL-DEVELOPMENT) docs page.
 
 * The following modules installed and you have privileges to make changes to their configurations:
 
