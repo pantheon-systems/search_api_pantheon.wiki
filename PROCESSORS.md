@@ -14,63 +14,109 @@ not be used because the solr server has a better way of handling the problem.
 
 ### Content Access
 
-Many websites have content that is restricted to specific users or user roles. If you have a site that is browsed
-by primarily anonymous users and all your content is freely available to anyone, you probably don't need this
+Many websites have content that is restricted to specific 
+users or user roles. If you have a site that is browsed
+by primarily anonymous users and all your content 
+is freely available to anyone, you probably don't need this
 processor.
 
 ### Double Quote Workaround
 
-Only use this if you're having issues with double quotes in your search results. Make sure you limit its function
-to search fields that will actually have quotes in them. don't use it on URL or tag fields.
+Only use this if you're having issues with double quotes 
+in your search results. Make sure you limit its function
+to search fields that will actually have quotes in them. 
+don't use it on URL or tag fields.
 
 ### Empty Status
 
-Most of these processors exist to fix a problem with the toxic interaction of drupal modules producing an undesired
-effect on the search results. In this case, the "workflows" module has produced content that has been flagged as
-"published" but in fact does not have a `entity.status=true` published status in drupal. If you don't use workflows or any
-way other than the content "published" checkbox, you probably don't need this processor.
+Most of these processors exist to fix a problem with the toxic 
+interaction of drupal modules producing an undesired
+effect on the search results. In this case, the "workflows" 
+module has produced content that has been flagged as
+"published" but in fact does not have a `entity.status=true` 
+published status in drupal. If you don't use workflows or any
+way other than the content "published" checkbox, you probably 
+don't need this processor.
 
 ### Highlight
 
-This processor puts `<strong>` tags around the portion of the search result that mandated it's inclusion in the
+This processor puts `<strong>` tags around the portion 
+of the search result that mandated it's inclusion in the
 query results.
 
 ### HTML Filter
 
-This filters out irrelevant `<div>` and `<span>` tags so if you search for the word "span" your results will be
+This filters out irrelevant `<div>` and `<span>` tags 
+so if you search for the word "span" your results will be
 correctly relevated.
 
 ### Ignore Case
 
-Ignore case should not be used with Solr8.
+Ignore case should not be used with Solr8. All 
+solr 8 drupal indices are case insensitive by default.
 
 ### Ignore Characters
 
+Ignore Characters allows you a regex field to 
+completely ignore any characters in the index.
+You generatlly would use this for things like 
+Emjoi and to weed out spurious characters from
+platform-specifc formats like Microsoft Word.
+
 ### Number Field-based boostring
+
+You would use Number field boosting in situations 
+where you have your users "rating" content and how
+relevant it is/was to the search and then boost 
+the relevancy score accordingly.
 
 ### Regular expression based replacements
 
+Exactly what it sounds like it is. You supply a 
+regular expression to change content before it's shown
+to the user.
+
 ### Reverse Entity References
+
+Useful when you're indexing entity reference fields 
+and you want to include the referenced entity with
+the content-indexed entity. For instance if you have 
+an attached metadata file for music that contains
+the songwriter and various recordings and yhou want 
+that information indexed along with the lyrics.
 
 ### Role-based access
 
-### Solr Dummy Fields
+Access check based on drupal roles. It's for 
+exluding role-based content from search results 
+unless you're logged in. Useful when you're 
+keeping iformation behind a privilege wall.
 
 ### Stemmer
 
-### Spellcheck or "Did you mean?"
-
-1. Add the search_api_spellcheck module
-
-2. Aggregate all of your body fields into a single field and call it `spellcheck`. This will give you one field with
-   a single instance of every word in the solr database.
-
-3.
+Read the documentation on Stemming search terms. 
+Most of this is done by alternatives files in Solr 8. 
+See the example in 
+`search_api_pantheon/modules/search_api_pantheon_example.module` 
 
 ### Stopwords
 
+Use a hook to change the STOPWORDS.txt file
+before it's sent to the server. See the example in 
+`search_api_pantheon/modules/search_api_pantheon_example.module`
+
 ### Tokenizer
+
+Use a hook to change the TOKENS file before 
+its sent to the server. See the example in 
+`search_api_pantheon/modules/search_api_pantheon_example.module`
 
 ### Transliteration
 
+Use A hook to change the ACCENTS.txt and 
+PROTOWORDS.txt before it's sent to the server. See the example in 
+`search_api_pantheon/modules/search_api_pantheon_example.module`
+
 ### Type-specific boosting
+
+Boost indexed items based on their datasource and/or bundle id/name. 
