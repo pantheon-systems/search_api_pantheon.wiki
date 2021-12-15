@@ -20,22 +20,37 @@ This module is for you if you meet the following requirements:
 
 ## Intent
 
-This module is meant to simplify the usage of [Search API](https://www.drupal.org/project/search_api)
-and [Search API Solr](https://www.drupal.org/project/search_api_solr) on [Pantheon](https://pantheon.io)'s Platform.
+This module is meant to simplify the usage of 
+[Search API](https://www.drupal.org/project/search_api)
+and [Search API Solr](https://www.drupal.org/project/search_api_solr) 
+on [Pantheon](https://pantheon.io)'s Platform.
 
-Search API Solr provides the ability to connect to any Solr server by providing numerous configuration options.
-This module automatically sets the Solr connection options by extending the plugin from Search API Solr.
-The module also changes its connection information based on different Pantheon environments and each
-Pantheon Environment has it's own [SOLR CORE](). Doing so eliminates the need to do extra work setting up Solr servers for each environment.
+Search API Solr provides the ability to connect 
+to any Solr server by providing numerous configuration options.
+This module automatically sets the Solr connection 
+options by extending the plugin from Search API Solr.
+The module also changes its connection information 
+based on different Pantheon environments and each
+Pantheon Environment has it's own [SOLR CORE](). 
+Doing so eliminates the need to do extra work 
+setting up Solr servers for each environment.
 
 ## What it provides
 
-This module provides [Drupal 9](https://drupal.org) integration with the [Apache Solr project](https://solr.apache.org/guide/8_8/).
-Pantheon's current version as of the update of this document is 8.8.1.
+This module provides [Drupal 9](https://drupal.org)
+integration with the [Apache Solr project](https://solr.apache.org/guide/8_8/).
+Pantheon's current version as of the update (12/2021) of this document is 8.8.2. 
+From time to time we will update the solr server's software when we're sure we can
+do it without any service interruption.
+
+**Our current solr container has been updated with a patch for the Log4J bug
+announced in December 2021.**
 
 ## Composer
 
-Composer is the way you should be managing your drupal module requirements. This module will install its dependencies when you use composer to install.
+Composer is the way you should be managing your 
+drupal module requirements. This module will 
+install its dependencies when you use composer to install.
 
 ## Dependencies (installed by composer):
 
