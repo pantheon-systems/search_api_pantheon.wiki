@@ -32,7 +32,7 @@
 
    ![Simple Content Index](images/screen_shot_search_api.png "Simple Content Index")
 
-2. Clicking on the PANTHEON_ADMIN tab gives us access to all
+2. Clicking on the "Pantheon Search Admin" tab gives us access to all
    the current configuration files on the server, including
    synonyms, stopwords, accents, individual language versions
    of those files and the schema.xml and supporting files.
