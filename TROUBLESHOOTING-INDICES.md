@@ -6,6 +6,20 @@ returning any documents when I search. What do I do?"
 
 Troubleshooting your search_api_pantheon search results:
 
+1. Get all the errors and warnings out of your theme files.
+
+   So when search_api goes to index the content, 
+   it's going to render the content using your theme.
+   if there are errors or warnings in your theme, 
+   this will prevent your content from being correctly
+   indexed.
+   
+1. I know you blew through that first item and were 
+   like "This can't possibly be the problem." 
+   No, seriously. Stop now. **GET ALL THE ERRORS 
+   AND WARNINGS OUT OF YOUR THEME**. This is important.
+   Poor theming will result in incomplete indexing.
+
 1. **Verify a server round trip is working correctly.**
 
    Using terminus run the drush command "search-api-pantheon:diagnose".
