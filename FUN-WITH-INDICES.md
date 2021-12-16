@@ -35,7 +35,7 @@
 2. Clicking on the "Pantheon Search Admin" tab gives us access to all
    the current configuration files on the server, including
    synonyms, stopwords, accents, individual language versions
-   of those files and the schema.xml and supporting files.
+   of those files and the `schema.xml` and supporting files.
 
    ![Search Admin](images/screen_shot_search_admin.png "Search Admin")
 
