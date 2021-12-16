@@ -4,11 +4,11 @@
 This document answers the question: "I have everything installed and my server says "can be reached" but my index isn't
 returning any documents when I search. What do I do?"
 
-Troubleshooting your search_api_pantheon search results:
+Troubleshooting your `search_api_pantheon` search results:
 
 1. Get all the errors and warnings out of your theme files.
 
-   So when search_api goes to index the content, 
+   When `search_api` goes to index the content, 
    it's going to render the content using your theme.
    if there are errors or warnings in your theme, 
    this will prevent your content from being correctly
@@ -70,7 +70,7 @@ Troubleshooting your search_api_pantheon search results:
 
    <img alt="AJAX ERRORS!" src="images/screen_ajax_errors.png" width="450px" border="2" />
 
-   When you choose "index now" what is happening is search_api is going through each of the indexed entities and
+   When you choose "index now" what is happening is `search_api` is going through each of the indexed entities and
    rendering it with your theme. That means, if there are errors or notices in your theme, the indexing process may error
    while rendering the node and you'll get ajax errors like the one here.
 
@@ -89,7 +89,7 @@ Troubleshooting your search_api_pantheon search results:
    ```
 
    You could send more complex queries and other options to Solr index, just keep in mind that the way that Drupal builds the queries is
-   usually very complex. You could append "?debug=true" to any Drupal url that uses Solr to get debugging information. Part of that
+   usually very complex. You could append `?debug=true` to any Drupal url that uses Solr to get debugging information. Part of that
    debugging information is the Solr query that was sent to Solr; you could copy it from there:
 
       <img alt="Solr page with debug parameter" src="images/solr_with_debug.png" width="100%" border="2" />
