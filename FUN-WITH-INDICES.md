@@ -169,6 +169,7 @@ Create a new view for your search index with a "page" display, making sure of th
 
 # Spellcheck/"Did You Mean…" functionality
 
+1. Validate that you have the "SEARCH_API_SPELLCHECK" module installed and it is enabled and that you have admin access to its configuration.
 1. Navigate back to your
    [Simple Content Index](http://localhost:8080/en/admin/config/search/search-api/index/simple_content_index/edit)
 
