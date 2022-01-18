@@ -48,7 +48,7 @@ Troubleshooting your `search_api_pantheon` search results:
 
    We recommend that your search results index "FULL CONTENT" views of all content types.
 
-   <img alt="Do This!" src="images/screen_shot_2.png" width="450px" border="2" />
+   <img alt="Do This!" src="images/screen_shot_rendered_html_field.png" width="450px" border="2" />
 
 4. **Once you have established the index, you will need to add fields. We recommend that unless you know what you're
    doing, add the "rendered content" field and the "uri" field.**
