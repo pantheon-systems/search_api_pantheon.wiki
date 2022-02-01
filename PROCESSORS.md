@@ -101,9 +101,14 @@ See the example in
 
 ### Stopwords
 
-Use a hook to change the STOPWORDS.txt file
-before it's sent to the server. See the example in 
-`search_api_pantheon/modules/search_api_pantheon_example.module`
+Use a hook to change the stopwords_{LANG}.txt file. There's an example
+in the `search_api_pantheon/modules/search_api_pantheon_example.module`.
+
+*IMPORTANT*: If you only have one language available on your drupal site
+and you don't have translation enabled, all title fields will be language_und
+so when searching, it will use `stopwords_und.txt` It's probably a good idea
+to make sure the `stopwords_{default_lang}.txt` and `stopwords_und.txt` have 
+similar content.
 
 ### Tokenizer
 
